@@ -93,6 +93,9 @@ def create_openai_async_client(
             "OPENAI_API_BASE", "https://api.openai.com/v1"
         )
 
+    # Remove 'proxies' parameter for httpx 0.28.0+ compatibility
+    merged_configs.pop("proxies", None)
+
     return AsyncOpenAI(**merged_configs)
 
 
