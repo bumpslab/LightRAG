@@ -204,7 +204,7 @@ export const GraphSearchInput = ({
 
   return (
     <AsyncSearch
-      className="bg-background/60 w-24 rounded-xl border-1 opacity-60 backdrop-blur-lg transition-all hover:w-fit hover:opacity-100"
+      className="bg-background/60 w-24 rounded-xl border-1 opacity-60 backdrop-blur-lg transition-all hover:w-fit hover:opacity-100 w-full"
       fetcher={loadOptions}
       renderOption={OptionComponent}
       getOptionValue={(item) => item.id}
@@ -215,8 +215,9 @@ export const GraphSearchInput = ({
       onFocus={(id) => {
         if (id !== messageId && onFocus) onFocus(id ? { id, type: 'nodes' } : null)
       }}
-      label={'item'}
+      ariaLabel={t('graphPanel.search.placeholder')}
       placeholder={t('graphPanel.search.placeholder')}
+      noResultsMessage={t('graphPanel.search.placeholder')}
     />
   )
 }

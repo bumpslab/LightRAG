@@ -90,8 +90,17 @@ const GraphLabels = () => {
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true)
 
+    // Clear legend cache to ensure legend is re-generated on refresh
+    useGraphStore.getState().setTypeColorMap(new Map<string, string>())
+
     try {
-      const currentLabel = label
+      let currentLabel = label
+
+      // If queryLabel is empty, set it to '*'
+      if (!currentLabel || currentLabel.trim() === '') {
+        useSettingsStore.getState().setQueryLabel('*')
+        currentLabel = '*'
+      }
 
       if (currentLabel && currentLabel !== '*') {
         // Scenario 1: Has specific label, try to refresh current label
@@ -176,9 +185,11 @@ const GraphLabels = () => {
         renderOption={(item) => <div style={{ whiteSpace: 'pre' }}>{item}</div>}
         getOptionValue={(item) => item}
         getDisplayValue={(item) => <div style={{ whiteSpace: 'pre' }}>{item}</div>}
-        notFound={<div className="py-6 text-center text-sm">No labels found</div>}
-        label={t('graphPanel.graphLabels.label')}
+        notFound={<div className="py-6 text-center text-sm">{t('graphPanel.graphLabels.noLabels')}</div>}
+        ariaLabel={t('graphPanel.graphLabels.label')}
         placeholder={t('graphPanel.graphLabels.placeholder')}
+        searchPlaceholder={t('graphPanel.graphLabels.placeholder')}
+        noResultsMessage={t('graphPanel.graphLabels.noLabels')}
         value={label !== null ? label : '*'}
         onChange={(newLabel) => {
           const currentLabel = useSettingsStore.getState().queryLabel;
